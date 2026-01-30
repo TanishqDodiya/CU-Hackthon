@@ -1,0 +1,40 @@
+{
+  "name": "cod-risk-backend",
+  "version": "1.0.0",
+  "description": "COD Risk-Based Decision Making System Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node scripts/seedData.js",
+    "migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "@prisma/client": "5.10.2",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "joi": "^17.11.0",
+    "jsonwebtoken": "^9.0.2",
+    "moment-timezone": "^0.5.43",
+    "pg": "^8.11.3",
+    "prisma": "5.10.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  },
+  "keywords": [
+    "cod",
+    "risk-management",
+    "logistics",
+    "express",
+    "postgresql"
+  ],
+  "author": "COD Risk Team",
+  "license": "MIT",
+  "type": "commonjs"
+}

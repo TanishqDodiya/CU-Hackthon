@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String
+  name          String
+  role          String    // AGENT, WAREHOUSE_MANAGER, COMPANY_MANAGER
+  status        String    @default("ACTIVE") // ACTIVE, SUSPENDED (Manually by admin)
+  assignedArea  String?
+
+  // Risk Profile (For Agents)
+  riskScore     Float     @default(0)
+  codStatus     String    @default("ALLOWED") // ALLOWED, LIMITED, HIGH_RISK, CRITICAL
+  dailyLimit    Float     @default(50000) // Default COD limit
+  currentExposure Float   @default(0) // Pending cash with agent
+
+  // Relations
+  transactions  CodLedger[]
+  riskLogs      RiskLog[]
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model CodLedger {
+  id              String    @id @default(uuid())
+  orderId         String    @unique
+  agentId         String
+  agent           User      @relation(fields: [agentId], references: [id])
+  
+  amount          Float
+  status          String    // PENDING_DEPOSIT, DEPOSITED
+  
+  collectionTime  DateTime
+  depositTime     DateTime?
+  
+  delayHours      Float?    // Calculated on deposit
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model RiskLog {
+  id          String   @id @default(uuid())
+  agentId     String
+  agent       User     @relation(fields: [agentId], references: [id])
+  
+  score       Float
+  factors     String   // JSON string explaining the score components
+  
+  createdAt   DateTime @default(now())
+}
